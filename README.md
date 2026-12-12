@@ -1,33 +1,44 @@
 # dotfiles
 
-## Requirements
+Zsh and development tools for **Apple Silicon macOS**. GNU Stow links configuration files into `$HOME`. Homebrew installs tools, mise manages language versions, and plugin managers keep downloaded code outside this repository. The shell expects Homebrew at `/opt/homebrew`.
 
-Make sure these dependencies are already installed.
+**New Mac?** Start with [Installation](docs/installation.md). The Brewfile alone does not provide every shell dependency. For updates, backups and troubleshooting, see [Maintenance](docs/maintenance.md).
 
-- git
-- stow
+## Quick start on a prepared Mac
 
-## Installation
-
-Check out the dotfiles repo in the $HOME directory using git
+From an existing checkout with GNU Stow installed, preview one package first:
 
 ```sh
-git clone git@github.com:conalli/dotfiles.git
-cd dotfiles
+cd "$HOME/dotfiles"
+stow -nv starship
 ```
 
-then use GNU stow to create symlinks
+If the proposed links look right and there are no conflicts, run `stow starship`. For the full set, preview first:
 
 ```sh
-stow . 
+stow -nv aerospace bat ghostty git mise starship tmux wezterm zsh
 ```
 
-### Installing packages with Homebrew
+Use explicit package names. **Do not run `stow .` or `stow *`**: the repository also contains documentation and provisioning files. Run Stow from the repository root so it reads `.stowrc`.
 
-```bash
-# Leaving a machine
-brew leaves > leaves.txt
+## Package map
 
-# Fresh installation
-xargs brew install < leaves.txt
-```
+Each package mirrors a path under `$HOME`. For example, `ghostty/.config/ghostty/config` supplies `~/.config/ghostty/config`. With `--no-folding`, application directories stay real and Stow links individual files.
+
+| Package | Live files |
+| --- | --- |
+| `aerospace` | `~/.config/aerospace/aerospace.toml` |
+| `bat` | `~/.config/bat/config` and the Catppuccin Mocha theme under `~/.config/bat/themes/` |
+| `ghostty` | `~/.config/ghostty/config` |
+| `git` | `~/.gitconfig`, which includes the private `~/.gitconfig.local` |
+| `mise` | `~/.config/mise/config.toml` |
+| `starship` | `~/.config/starship/starship.toml` |
+| `tmux` | `~/.config/tmux/tmux.conf` |
+| `wezterm` | `~/.config/wezterm/wezterm.lua` |
+| `zsh` | `~/.zshenv`, `~/.zprofile`, `~/.zshrc` |
+
+[`brew/Brewfile`](brew/Brewfile) lists required formulae and commented optional tools. GUI apps are installed separately. The Brewfile provides the Neovim editor, not a Neovim configuration.
+
+## What belongs here
+
+Track reusable settings, not credentials, personal Git identity, histories, plugin checkouts, virtual environments or compiled runtimes. Editing a linked file changes the checkout. Review the diff before sharing it.

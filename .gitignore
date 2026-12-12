@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+*.orig
+*.save
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.gitconfig.local
+.zshrc.local
+.zprofile.local
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Authentication directories
+.ssh/
+.gnupg/
+.aws/
+.netrc
+
+# Shell history and caches
+.zsh_history
+.bash_history
+.zcompdump*
+.zcompcache/
+.zsh_sessions/
+
+# Installed dependencies
+node_modules/
+.venv/
+__pycache__/
+
+# tmux plugins
+tmux/plugins/
+tmux/.config/tmux/plugins/
+
+# Homebrew-generated lockfile
+brew/Brewfile.lock.json

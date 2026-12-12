@@ -1,3 +1,6 @@
+# Keep PATH entries unique, preserving precedence
+typeset -U path PATH
+
 # Set the diretory we want to store zinit and plugins
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 
@@ -10,18 +13,12 @@ fi
 # Source/Load zinit
 source "${ZINIT_HOME}/zinit.zsh"
 
-# Load starship theme
-# line 1: `starship` binary as command, from github release
-# line 2: starship setup at clone(create init.zsh, completion)
-# line 3: pull behavior same as clone, source init.zsh
-zinit ice as"command" from"gh-r" \
-          atclone"./starship init zsh > init.zsh; ./starship completions zsh > _starship" \
-          atpull"%atclone" src"init.zsh"
-zinit light starship/starship
-STARSHIP_CONFIG=~/.config/starship/starship.toml
+# Starship prompt
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+eval "$(/opt/homebrew/bin/starship init zsh)"
 
 # Path config
-
+PATH="$PATH:$HOME/go/bin"
 # Functions
 
 # Add in zsh plugins
@@ -101,6 +98,7 @@ alias ls='ls --color'
 alias la='tree -a -C -I .git'
 alias l="eza -l --icons --git -a"
 alias lt="eza --tree --level=2 --long --icons --git"
+alias reload="source ~/.zshrc"
 
 # Shell integrations
 source <(docker completion zsh)
@@ -109,4 +107,20 @@ source <(fzf --zsh)
 
 eval "$(zoxide init zsh)"
 
-eval "$($(brew --prefix)/bin/mise activate zsh)"
+eval "$(mise activate zsh)"
+
+# pnpm
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+# Generated for envman. Do not edit.
+[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
+
+[ -f "$HOME/.local/bin/env" ] && source "$HOME/.local/bin/env"
+
+# Unity CLI
+[ -f "$HOME/.unity/env" ] && source "$HOME/.unity/env"

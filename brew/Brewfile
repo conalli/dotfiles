@@ -1,0 +1,34 @@
+# Shell and terminal
+brew "bash"
+brew "starship"
+brew "tmux"
+brew "zoxide"
+
+# Command-line utilities
+brew "bat"
+brew "eza"
+brew "fzf"
+brew "ripgrep"
+brew "tree"
+
+# Development tools
+brew "gcc"
+brew "git"
+brew "mise"
+brew "neovim"
+brew "shellcheck"
+
+# Data processing
+brew "gawk"
+brew "jq"
+brew "yq"
+
+# Security
+brew "gnupg"
+
+# Dotfiles management
+brew "stow"
+
+# Optional tools from the previous Mac
+# brew "golangci-lint"
+# brew "tldr"
