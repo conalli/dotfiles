@@ -16,7 +16,7 @@ stow -nv starship
 If the proposed links look right and there are no conflicts, run `stow starship`. For the full set, preview first:
 
 ```sh
-stow -nv aerospace bat ghostty git mise starship tmux wezterm zsh
+stow -nv aerospace bat ghostty git mise starship tmux uv wezterm zsh
 ```
 
 Use explicit package names. **Do not run `stow .` or `stow *`**: the repository also contains documentation and provisioning files. Run Stow from the repository root so it reads `.stowrc`.
@@ -34,10 +34,18 @@ Each package mirrors a path under `$HOME`. For example, `ghostty/.config/ghostty
 | `mise` | `~/.config/mise/config.toml` |
 | `starship` | `~/.config/starship/starship.toml` |
 | `tmux` | `~/.config/tmux/tmux.conf` |
+| `uv` | `~/.config/uv/uv.toml` |
 | `wezterm` | `~/.config/wezterm/wezterm.lua` |
 | `zsh` | `~/.zshenv`, `~/.zprofile`, `~/.zshrc` |
 
 [`brew/Brewfile`](brew/Brewfile) lists required formulae and commented optional tools. GUI apps are installed separately. The Brewfile provides the Neovim editor, not a Neovim configuration.
+
+## Toolchains
+
+- Homebrew supplies the CLI tools, including Git LFS and AWS CLI.
+- [mise](mise/.config/mise/config.toml) selects Node LTS and the latest Go, pnpm, Python and uv. Projects can select a different Python with `.python-version`.
+- [uv](uv/.config/uv/uv.toml) uses existing interpreters for environments and dependencies. Install Python versions with mise.
+- rustup manages Rust independently. See [installation](docs/installation.md) for Rust, Go utilities and optional Python 3.12 support.
 
 ## What belongs here
 

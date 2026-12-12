@@ -1,6 +1,9 @@
 [tools]
+go = "latest"
 node = "lts"
-python = "3.12"
+pnpm = "latest"
+python = "latest"
+uv = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["python"]

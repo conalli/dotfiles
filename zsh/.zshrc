@@ -111,16 +111,5 @@ eval "$(mise activate zsh)"
 
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-
-# Generated for envman. Do not edit.
-[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
 
 [ -f "$HOME/.local/bin/env" ] && source "$HOME/.local/bin/env"
-
-# Unity CLI
-[ -f "$HOME/.unity/env" ] && source "$HOME/.unity/env"

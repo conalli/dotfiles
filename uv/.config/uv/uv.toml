@@ -1,0 +1,2 @@
+# Python interpreters are managed by mise
+python-preference = "only-system"

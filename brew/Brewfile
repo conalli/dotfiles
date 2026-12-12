@@ -12,8 +12,10 @@ brew "ripgrep"
 brew "tree"
 
 # Development tools
+brew "awscli"
 brew "gcc"
 brew "git"
+brew "git-lfs"
 brew "mise"
 brew "neovim"
 brew "shellcheck"

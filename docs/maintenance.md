@@ -26,7 +26,7 @@ Check links without following whole directory trees:
 
 ```sh
 cd "$HOME/dotfiles"
-stow -nv aerospace bat ghostty git mise starship tmux wezterm zsh
+stow -nv aerospace bat ghostty git mise starship tmux uv wezterm zsh
 for p in "$HOME/.zshrc" "$HOME/.zprofile" "$HOME/.zshenv" "$HOME/.gitconfig" "$HOME/.config/"*; do
   if [ -L "$p" ] && [ ! -e "$p" ]; then printf 'Unresolved: %s\n' "$p"; fi
 done
@@ -50,30 +50,38 @@ brew bundle check --file="$HOME/dotfiles/brew/Brewfile" --no-upgrade
 
 Use `brew bundle --file="$HOME/dotfiles/brew/Brewfile" --no-upgrade` only when ready to install missing dependencies. It is not a dry run. Update formulae deliberately and verify the affected application afterwards.
 
-Use mise for Node and Python. Review project overrides before changing the global selectors. Compare the selected executable with the shim, not just the name in PATH:
+Check global selections from `$HOME`, then repeat inside the project to identify overrides. Compare the first executable in `type -a` with the paths mise selects:
 
 ```sh
+cd "$HOME"
 uname -m
 brew --prefix
-type -a git mise node python3 starship
-mise ls
-mise which node
-mise which python
+type -a git mise go node pnpm python python3 uv rustc cargo starship
+mise ls --current
+for tool in go node pnpm python uv; do mise which "$tool"; done
 ```
 
 When those paths resolve, inspect them without launching the runtimes:
 
 ```sh
 file -L "$(command -v mise)"
-file -L "$(mise which node)"
-file -L "$(mise which python)"
+for tool in go node pnpm python uv; do file -L "$(mise which "$tool")"; done
+file -L "$(rustup which rustc)" "$(rustup which cargo)"
 ```
 
 Look for `arm64` or a universal binary containing it. A script or shim is not proof of the runtime's architecture. Rebuild native dependencies from project manifests rather than copying virtual environments. Only after native runtimes are installed and checked, use `mise reshim --force` if mise-owned shims still point to a missing installation. Recheck resolution afterwards.
 
+### Common toolchain issues
+
+- **Python:** `only-system` excludes interpreters installed by uv but does not guarantee mise wins. Homebrew may supply Python for AWS CLI. Compare `uv python find --system` and `mise which python` outside a virtual environment. Install missing project versions with mise before recreating an environment.
+- **pnpm:** `PNPM_HOME` is retained for data. Do not prepend a standalone pnpm installation ahead of mise. Prefer project dependencies and `pnpm exec` for local tools.
+- **Go:** `gopls` handles editor formatting and import organisation. golangci-lint v2 includes Staticcheck by default; enable `goimports` under `formatters.enable` in the project's v2 config to use it with `golangci-lint fmt`. Scripts that invoke `staticcheck` or `goimports` directly still need the standalone commands.
+- **Rust:** check `rustup show` for the host and project override. Rebuild host utilities with native Cargo rather than copying `~/.cargo/bin` from another Mac.
+- **Git LFS:** if checkout fails with a missing filter, check `git lfs version` and the Brewfile first. Keep personal Git settings outside the linked config.
+
 ## Shell and plugin troubleshooting
 
-In a fresh Zsh login terminal, `print -l -- $path` shows precedence. Compare `type -a` in the terminal and editor, since an application can inject its own tools. Check `.zshenv` for Cargo, `.zprofile` for Homebrew, and `.zshrc` for interactive mise activation, Starship and PATH changes. Inspect `CPATH`, `LIBRARY_PATH` and `SDKROOT` locally if builds select unexpected headers or libraries. Do not paste a full environment dump into an issue.
+In a fresh Zsh login terminal, `print -l -- $path` shows precedence. Compare `type -a` in the terminal and editor, since an application can inject its own tools. Check `.zshenv` for Cargo, `.zprofile` for Homebrew, and `.zshrc` for interactive mise activation, Starship and PATH changes. Check compiler variables with `printenv CPATH LIBRARY_PATH SDKROOT` directly in the shell. Apple's `xcrun` and `/usr/bin/python3` can set these for child processes even when the shell has not exported them. Do not paste a full environment dump into an issue.
 
 Check syntax with `/bin/zsh -fn "$HOME/.zshrc"`. Sourcing the file is not a syntax check: it can install plugins. For a reviewed Zinit plugin, use `zinit update owner/repo` with its actual identifier in an initialized shell. Starship is managed by Homebrew, not Zinit.
 
