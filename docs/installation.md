@@ -42,7 +42,25 @@ The Brewfile includes AWS CLI and Git LFS. The `git` package already defines the
 
 The Brewfile also installs Tombi. Check `tombi --version` and launch Neovim with Homebrew on `PATH`. The `nvim` package uses Tombi directly for TOML; leave LazyVim's Taplo extra disabled. Formatting is manual by default because schemas can reorder entries. Use `tombi format --diff path/to/file.toml` to preview changes or `tombi lint path/to/file.toml` to validate a file.
 
-Install any desired GUI apps separately. The following dependencies are **not** in the Brewfile:
+### Optional GUI applications
+
+Review [`brew/Brewfile.apps`](../brew/Brewfile.apps) independently. Only active casks are requested. On a new Mac, check the manifest first, then run the install command only if you want the listed apps:
+
+```sh
+brew bundle check --file="$HOME/dotfiles/brew/Brewfile.apps" --no-upgrade
+```
+
+```sh
+brew bundle install --file="$HOME/dotfiles/brew/Brewfile.apps" --no-upgrade
+```
+
+On an existing Mac, reconcile any app already installed outside Homebrew before running the install command. Do not force an overwrite. Keep Docker Desktop and JetBrains Toolbox vendor-managed, and use the App Store for App Store purchases.
+
+For VS Code, review [editor setup and extension provisioning](vscode.md). The cask installs the application, not the extensions. Do not Stow `scripts/`.
+
+### Other prerequisites
+
+The following dependencies are **not** in the CLI Brewfile:
 
 - **Zsh:** `.zshenv` sources `~/.cargo/env` unconditionally. Install [Rust via rustup](https://rustup.rs/) first or defer the `zsh` package. `.zshrc` also calls `docker completion zsh`; provide a compatible Docker CLI before enabling it.
 - **tmux:** install TPM as described below before launching a configured server.
@@ -75,13 +93,13 @@ Run from `~/dotfiles`. Omit packages whose prerequisites are not ready from **bo
 
 ```sh
 cd "$HOME/dotfiles"
-stow -nv aerospace bat ghostty git mise nvim starship tmux uv wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode wezterm zsh
 ```
 
 Check every path. Resolve conflicts individually using the [maintenance guide](maintenance.md). Only after the preview is clean:
 
 ```sh
-stow aerospace bat ghostty git mise nvim starship tmux uv wezterm zsh
+stow aerospace bat ghostty git mise nvim starship tmux uv vscode wezterm zsh
 ```
 
 If using Bat's custom theme, run `bat cache --build` and check `bat --list-themes` after linking it.
@@ -152,7 +170,7 @@ In the new terminal, with the relevant packages enabled:
 
 ```sh
 cd "$HOME/dotfiles"
-stow -nv aerospace bat ghostty git mise nvim starship tmux uv wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode wezterm zsh
 for f in .zshenv .zprofile .zshrc; do /bin/zsh -fn "$HOME/$f" || break; done
 command -v brew git mise starship tmux
 git lfs version

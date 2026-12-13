@@ -26,7 +26,7 @@ Check links without following whole directory trees:
 
 ```sh
 cd "$HOME/dotfiles"
-stow -nv aerospace bat ghostty git mise nvim starship tmux uv wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode wezterm zsh
 for p in "$HOME/.zshrc" "$HOME/.zprofile" "$HOME/.zshenv" "$HOME/.gitconfig" "$HOME/.config/"*; do
   if [ -L "$p" ] && [ ! -e "$p" ]; then printf 'Unresolved: %s\n' "$p"; fi
 done
@@ -49,6 +49,8 @@ brew bundle check --file="$HOME/dotfiles/brew/Brewfile" --no-upgrade
 ```
 
 Use `brew bundle --file="$HOME/dotfiles/brew/Brewfile" --no-upgrade` only when ready to install missing dependencies. It is not a dry run. Update formulae deliberately and verify the affected application afterwards.
+
+For GUI apps, compare `brew list --cask --versions` with [`brew/Brewfile.apps`](../brew/Brewfile.apps). An installed app is not necessarily a registered cask. Inspect `brew info --cask <name>` before changing ownership or upgrading; some casks self-update. Back up settings and local data separately. Do not use `brew bundle cleanup` against either partial manifest in isolation: the other manifest's entries may be treated as unlisted. Keep vendor-managed and App Store apps out of both files.
 
 Check global selections from `$HOME`, then repeat inside the project to identify overrides. Compare the first executable in `type -a` with the paths mise selects:
 
@@ -90,6 +92,10 @@ In tmux, **Ctrl-Space** then **Shift-I** installs plugins; **Ctrl-Space** then *
 ## Neovim maintenance
 
 See [LazyVim](lazyvim.md) for provider ownership, keybindings and diagnostics. Preview new links with `stow -nv nvim` before `stow nvim`. A new Lua file in the checkout is not active until linked. Check both `lazyvim.json` (extras) and `lazy-lock.json` (plugin revisions) after changes. Keep plugin checkouts, Mason installations and compiled parsers outside Git.
+
+## VS Code maintenance
+
+Run `./scripts/vscode/install.sh --check` from the checkout to list missing extensions. See [VS Code](vscode.md) for updates, profile-local state and Python discovery. Do not Stow `scripts/`.
 
 ## Before committing
 
