@@ -7,18 +7,24 @@ brew "zoxide"
 # Command-line utilities
 brew "bat"
 brew "eza"
+brew "fd"
 brew "fzf"
 brew "ripgrep"
 brew "tree"
 
 # Development tools
+brew "actionlint"
 brew "awscli"
 brew "gcc"
 brew "git"
 brew "git-lfs"
+brew "hadolint"
+brew "lazygit"
 brew "mise"
 brew "neovim"
 brew "shellcheck"
+brew "tombi"
+brew "tree-sitter-cli"
 
 # Data processing
 brew "gawk"

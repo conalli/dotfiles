@@ -16,7 +16,7 @@ stow -nv starship
 If the proposed links look right and there are no conflicts, run `stow starship`. For the full set, preview first:
 
 ```sh
-stow -nv aerospace bat ghostty git mise starship tmux uv wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv wezterm zsh
 ```
 
 Use explicit package names. **Do not run `stow .` or `stow *`**: the repository also contains documentation and provisioning files. Run Stow from the repository root so it reads `.stowrc`.
@@ -32,18 +32,19 @@ Each package mirrors a path under `$HOME`. For example, `ghostty/.config/ghostty
 | `ghostty` | `~/.config/ghostty/config` |
 | `git` | `~/.gitconfig`, which includes the private `~/.gitconfig.local` |
 | `mise` | `~/.config/mise/config.toml` |
+| `nvim` | [LazyVim](docs/lazyvim.md) under `~/.config/nvim/`, including plugin pins |
 | `starship` | `~/.config/starship/starship.toml` |
 | `tmux` | `~/.config/tmux/tmux.conf` |
 | `uv` | `~/.config/uv/uv.toml` |
 | `wezterm` | `~/.config/wezterm/wezterm.lua` |
 | `zsh` | `~/.zshenv`, `~/.zprofile`, `~/.zshrc` |
 
-[`brew/Brewfile`](brew/Brewfile) lists required formulae and commented optional tools. GUI apps are installed separately. The Brewfile provides the Neovim editor, not a Neovim configuration.
+[`brew/Brewfile`](brew/Brewfile) lists required formulae and commented optional tools. GUI apps are installed separately. Homebrew provides Neovim; the `nvim` package configures it. Finish [runtime setup](docs/installation.md) before first launch.
 
 ## Toolchains
 
 - Homebrew supplies the CLI tools, including Git LFS and AWS CLI.
-- [mise](mise/.config/mise/config.toml) selects Node LTS and the latest Go, pnpm, Python and uv. Projects can select a different Python with `.python-version`.
+- [mise](mise/.config/mise/config.toml) selects Node LTS, TypeScript 7 and the latest Go, pnpm, Python and uv. Projects can select a different Python with `.python-version`.
 - [uv](uv/.config/uv/uv.toml) uses existing interpreters for environments and dependencies. Install Python versions with mise.
 - rustup manages Rust independently. See [installation](docs/installation.md) for Rust, Go utilities and optional Python 3.12 support.
 

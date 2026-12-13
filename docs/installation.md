@@ -40,6 +40,8 @@ brew bundle check --file="$HOME/dotfiles/brew/Brewfile" --no-upgrade
 
 The Brewfile includes AWS CLI and Git LFS. The `git` package already defines the required LFS filters. Check `git lfs version` rather than rewriting the global Git config. Configure AWS credentials separately, outside this checkout.
 
+The Brewfile also installs Tombi. Check `tombi --version` and launch Neovim with Homebrew on `PATH`. The `nvim` package uses Tombi directly for TOML; leave LazyVim's Taplo extra disabled. Formatting is manual by default because schemas can reorder entries. Use `tombi format --diff path/to/file.toml` to preview changes or `tombi lint path/to/file.toml` to validate a file.
+
 Install any desired GUI apps separately. The following dependencies are **not** in the Brewfile:
 
 - **Zsh:** `.zshenv` sources `~/.cargo/env` unconditionally. Install [Rust via rustup](https://rustup.rs/) first or defer the `zsh` package. `.zshrc` also calls `docker completion zsh`; provide a compatible Docker CLI before enabling it.
@@ -73,33 +75,45 @@ Run from `~/dotfiles`. Omit packages whose prerequisites are not ready from **bo
 
 ```sh
 cd "$HOME/dotfiles"
-stow -nv aerospace bat ghostty git mise starship tmux uv wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv wezterm zsh
 ```
 
 Check every path. Resolve conflicts individually using the [maintenance guide](maintenance.md). Only after the preview is clean:
 
 ```sh
-stow aerospace bat ghostty git mise starship tmux uv wezterm zsh
+stow aerospace bat ghostty git mise nvim starship tmux uv wezterm zsh
 ```
 
 If using Bat's custom theme, run `bat cache --build` and check `bat --list-themes` after linking it.
 
 ## 5. Bootstrap runtimes and plugins
 
-Review `mise/.config/mise/config.toml`. From `$HOME`, not a project with its own version overrides, install Node LTS and the latest Go, pnpm, Python and uv:
+Review `mise/.config/mise/config.toml`. From `$HOME`, not a project with its own version overrides, install Node LTS, TypeScript 7 and the latest Go, pnpm, Python and uv:
 
 ```sh
 cd "$HOME"
 mise install
 mise ls --current
+mise exec -- tsc --version
 mise exec -- uv python find --system
 ```
 
+If you linked `nvim`, finish the toolchain steps below before opening the editor. The TypeScript extra uses the native `tsc --lsp` server, not Mason. It prefers a compatible workspace compiler and falls back to mise's TypeScript 7. Older projects can still build with their pinned version, but editor diagnostics may differ.
+
 These selectors move over time. For projects that need Python 3.12, run `mise install python@3.12` without changing the global default. If a project's `.python-version` pins a patch release, install that exact version instead. The `uv` package disables uv-managed Python; check that the interpreter above matches `mise which python`.
 
-Rust uses rustup, not mise. With Cargo on PATH, check `rustup show active-toolchain` for `stable-aarch64-apple-darwin`. For the optional exercises CLI, run `cargo install --locked rustlings`.
+Rust uses rustup, not mise. From `$HOME`, with Cargo on PATH, install the editor components and check the active toolchain:
 
-To install the optional Go tools, run these commands from `$HOME`. The shell includes `~/go/bin`. Set `GOBIN` for each install so the tools stay there when mise upgrades Go, rather than inside a version-specific directory.
+```sh
+rustup show active-toolchain
+rustup component add rust-analyzer rust-src rustfmt clippy
+rustup which rust-analyzer
+rust-analyzer --version
+```
+
+Expect `stable-aarch64-apple-darwin` on a new Apple Silicon setup. Rustaceanvim uses the rustup proxy in `${CARGO_HOME:-$HOME/.cargo}/bin`, not Mason. If a project pins another toolchain, check `rustup show active-toolchain` in that project and install the components for that toolchain too. For the optional exercises CLI, run `cargo install --locked rustlings`.
+
+For Go editing and debugging, install `gopls` and `dlv`; the remaining Go utilities are optional. To provision the tools, run these commands from `$HOME`. The shell includes `~/go/bin`. Set `GOBIN` for each install so the tools stay there when mise upgrades Go, rather than inside a version-specific directory.
 
 ```sh
 mise exec -- env GOBIN="$HOME/go/bin" go install golang.org/x/tools/gopls@latest
@@ -119,13 +133,26 @@ Start a new tmux server and press **Ctrl-Space**, then **Shift-I** to install th
 
 Open a new login terminal. The Zsh configuration clones Zinit if missing and loads the declared plugins and snippets. First startup requires network access and executes third-party code; review `zsh/.zshrc` beforehand. Do not clone plugins inside this repository.
 
+### First Neovim launch
+
+From a new terminal, run the checks below before opening a project. If you skipped `nvim`, first preview `stow -nv nvim` from `~/dotfiles`, then run `stow nvim` after resolving conflicts. Do not clone another starter over the Stow links.
+
+```sh
+cd "$HOME"
+command -v nvim node npm tsc tree-sitter gopls dlv rust-analyzer
+xcrun --find lldb-dap
+nvim
+```
+
+The first launch downloads executable plugins. Let lazy.nvim finish, run `:Lazy restore` for the recorded plugin revisions, then restart. Open a representative source file and allow Mason and Tree-sitter to finish installing their tools. Run `:checkhealth` and follow the [LazyVim guide](lazyvim.md) to check individual providers. The lockfile covers plugins, not external runtimes, Mason packages or parsers.
+
 ## 6. Verify
 
 In the new terminal, with the relevant packages enabled:
 
 ```sh
 cd "$HOME/dotfiles"
-stow -nv aerospace bat ghostty git mise starship tmux uv wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv wezterm zsh
 for f in .zshenv .zprofile .zshrc; do /bin/zsh -fn "$HOME/$f" || break; done
 command -v brew git mise starship tmux
 git lfs version

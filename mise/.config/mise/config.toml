@@ -1,6 +1,7 @@
 [tools]
 go = "latest"
 node = "lts"
+"npm:typescript" = "7"
 pnpm = "latest"
 python = "latest"
 uv = "latest"

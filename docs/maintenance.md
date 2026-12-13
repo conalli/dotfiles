@@ -26,7 +26,7 @@ Check links without following whole directory trees:
 
 ```sh
 cd "$HOME/dotfiles"
-stow -nv aerospace bat ghostty git mise starship tmux uv wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv wezterm zsh
 for p in "$HOME/.zshrc" "$HOME/.zprofile" "$HOME/.zshenv" "$HOME/.gitconfig" "$HOME/.config/"*; do
   if [ -L "$p" ] && [ ! -e "$p" ]; then printf 'Unresolved: %s\n' "$p"; fi
 done
@@ -86,6 +86,10 @@ In a fresh Zsh login terminal, `print -l -- $path` shows precedence. Compare `ty
 Check syntax with `/bin/zsh -fn "$HOME/.zshrc"`. Sourcing the file is not a syntax check: it can install plugins. For a reviewed Zinit plugin, use `zinit update owner/repo` with its actual identifier in an initialized shell. Starship is managed by Homebrew, not Zinit.
 
 In tmux, **Ctrl-Space** then **Shift-I** installs plugins; **Ctrl-Space** then **Shift-U** opens the update menu. Check `tmux show-environment -g TMUX_PLUGIN_MANAGER_PATH` in a running server. Expect `~/.config/tmux/plugins/` expanded to an absolute path. Existing servers may retain earlier settings; test a new server before reloading a shared session.
+
+## Neovim maintenance
+
+See [LazyVim](lazyvim.md) for provider ownership, keybindings and diagnostics. Preview new links with `stow -nv nvim` before `stow nvim`. A new Lua file in the checkout is not active until linked. Check both `lazyvim.json` (extras) and `lazy-lock.json` (plugin revisions) after changes. Keep plugin checkouts, Mason installations and compiled parsers outside Git.
 
 ## Before committing
 
