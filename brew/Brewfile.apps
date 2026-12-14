@@ -1,4 +1,8 @@
 # Selected GUI applications only. CLI tools live in Brewfile.
 # Add a cask only after deciding to manage that app with Homebrew.
+# Review the upstream non-notarized cask before trusting it (see docs/installation.md).
+tap "nikitabobko/tap"
+cask "nikitabobko/tap/aerospace"
+cask "ghostty"
 cask "visual-studio-code"
 # Keep Docker Desktop and JetBrains Toolbox vendor-managed, and App Store apps in the App Store.

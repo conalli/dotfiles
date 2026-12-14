@@ -26,7 +26,7 @@ Check links without following whole directory trees:
 
 ```sh
 cd "$HOME/dotfiles"
-stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode zsh
 for p in "$HOME/.zshrc" "$HOME/.zprofile" "$HOME/.zshenv" "$HOME/.gitconfig" "$HOME/.config/"*; do
   if [ -L "$p" ] && [ ! -e "$p" ]; then printf 'Unresolved: %s\n' "$p"; fi
 done

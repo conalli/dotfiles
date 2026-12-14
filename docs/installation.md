@@ -44,7 +44,14 @@ The Brewfile also installs Tombi. Check `tombi --version` and launch Neovim with
 
 ### Optional GUI applications
 
-Review [`brew/Brewfile.apps`](../brew/Brewfile.apps) independently. Only active casks are requested. On a new Mac, check the manifest first, then run the install command only if you want the listed apps:
+Review [`brew/Brewfile.apps`](../brew/Brewfile.apps) independently. Only active casks are requested. AeroSpace comes from the [developer’s tap](https://github.com/nikitabobko/homebrew-tap/blob/main/Casks/aerospace.rb). It is not Apple-notarized and the cask removes quarantine from the app and CLI. If you accept this, add the tap and trust only that cask on Homebrew versions requiring explicit trust:
+
+```sh
+brew tap nikitabobko/tap
+brew trust --cask nikitabobko/tap/aerospace
+```
+
+On a new Mac, check the manifest first, then run the install command only if you want the listed apps:
 
 ```sh
 brew bundle check --file="$HOME/dotfiles/brew/Brewfile.apps" --no-upgrade
@@ -93,13 +100,13 @@ Run from `~/dotfiles`. Omit packages whose prerequisites are not ready from **bo
 
 ```sh
 cd "$HOME/dotfiles"
-stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode zsh
 ```
 
 Check every path. Resolve conflicts individually using the [maintenance guide](maintenance.md). Only after the preview is clean:
 
 ```sh
-stow aerospace bat ghostty git mise nvim starship tmux uv vscode wezterm zsh
+stow aerospace bat ghostty git mise nvim starship tmux uv vscode zsh
 ```
 
 If using Bat's custom theme, run `bat cache --build` and check `bat --list-themes` after linking it.
@@ -170,7 +177,7 @@ In the new terminal, with the relevant packages enabled:
 
 ```sh
 cd "$HOME/dotfiles"
-stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode zsh
 for f in .zshenv .zprofile .zshrc; do /bin/zsh -fn "$HOME/$f" || break; done
 command -v brew git mise starship tmux
 git lfs version

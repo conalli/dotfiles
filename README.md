@@ -16,7 +16,7 @@ stow -nv starship
 If the proposed links look right and there are no conflicts, run `stow starship`. For the full set, preview first:
 
 ```sh
-stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode wezterm zsh
+stow -nv aerospace bat ghostty git mise nvim starship tmux uv vscode zsh
 ```
 
 Use explicit package names. **Do not run `stow .` or `stow *`**: the repository also contains documentation and provisioning files. Run Stow from the repository root so it reads `.stowrc`.
@@ -37,7 +37,6 @@ Each package mirrors a path under `$HOME`. For example, `ghostty/.config/ghostty
 | `tmux` | `~/.config/tmux/tmux.conf` |
 | `uv` | `~/.config/uv/uv.toml` |
 | `vscode` | [VS Code](docs/vscode.md) settings and keybindings under `~/Library/Application Support/Code/User/` |
-| `wezterm` | `~/.config/wezterm/wezterm.lua` |
 | `zsh` | `~/.zshenv`, `~/.zprofile`, `~/.zshrc` |
 
 [`brew/Brewfile`](brew/Brewfile) lists required formulae and commented optional tools. [`brew/Brewfile.apps`](brew/Brewfile.apps) is separate and lists only selected GUI casks. Docker Desktop and JetBrains Toolbox use vendor installers; App Store apps stay in the App Store. Homebrew provides Neovim; the `nvim` package configures it. Finish [runtime setup](docs/installation.md) before first launch.
