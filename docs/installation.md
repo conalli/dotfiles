@@ -44,7 +44,9 @@ The Brewfile also installs Tombi. Check `tombi --version` and launch Neovim with
 
 ### Optional GUI applications
 
-Review [`brew/Brewfile.apps`](../brew/Brewfile.apps) independently. Only active casks are requested. AeroSpace comes from the [developer’s tap](https://github.com/nikitabobko/homebrew-tap/blob/main/Casks/aerospace.rb). It is not Apple-notarized and the cask removes quarantine from the app and CLI. If you accept this, add the tap and trust only that cask on Homebrew versions requiring explicit trust:
+The optional [GUI manifest](../brew/Brewfile.apps) installs AeroSpace, Blender, Ghostty, Raindrop.io, Spotify, Visual Studio Code and Zoom. It does not restore private profiles or logins. Zoom uses a system-wide installer and may request administrator authentication.
+
+AeroSpace comes from the [developer’s tap](https://github.com/nikitabobko/homebrew-tap/blob/main/Casks/aerospace.rb). It is not Apple-notarized and the cask removes quarantine from the app and CLI. If you accept this, add the tap and trust only that cask on Homebrew versions requiring explicit trust:
 
 ```sh
 brew tap nikitabobko/tap
@@ -61,7 +63,7 @@ brew bundle check --file="$HOME/dotfiles/brew/Brewfile.apps" --no-upgrade
 brew bundle install --file="$HOME/dotfiles/brew/Brewfile.apps" --no-upgrade
 ```
 
-On an existing Mac, reconcile any app already installed outside Homebrew before running the install command. Do not force an overwrite. Keep Docker Desktop and JetBrains Toolbox vendor-managed, and use the App Store for App Store purchases.
+On an existing Mac, check both `/Applications` and `~/Applications` before installing. If an app already exists outside Homebrew, back up the app and its data before changing how it is managed. Do not force an overwrite. Install Docker Desktop and drivers through their vendors and restore App Store apps through the App Store. Review music software, licences and plug-ins separately before opening older projects.
 
 For VS Code, review [editor setup and extension provisioning](vscode.md). The cask installs the application, not the extensions. Do not Stow `scripts/`.
 

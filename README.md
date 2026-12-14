@@ -39,7 +39,9 @@ Each package mirrors a path under `$HOME`. For example, `ghostty/.config/ghostty
 | `vscode` | [VS Code](docs/vscode.md) settings and keybindings under `~/Library/Application Support/Code/User/` |
 | `zsh` | `~/.zshenv`, `~/.zprofile`, `~/.zshrc` |
 
-[`brew/Brewfile`](brew/Brewfile) lists required formulae and commented optional tools. [`brew/Brewfile.apps`](brew/Brewfile.apps) is separate and lists only selected GUI casks. Docker Desktop and JetBrains Toolbox use vendor installers; App Store apps stay in the App Store. Homebrew provides Neovim; the `nvim` package configures it. Finish [runtime setup](docs/installation.md) before first launch.
+[`brew/Brewfile`](brew/Brewfile) lists CLI tools and libraries. Homebrew installs Neovim; Stow links its configuration from `nvim`. Finish [runtime setup](docs/installation.md) before first launch.
+
+[`brew/Brewfile.apps`](brew/Brewfile.apps) lists only the GUI apps selected for Homebrew, not every app on the Mac. Use the App Store or the vendor for everything else, including Docker Desktop and drivers. Manage music production software separately. Keep private profiles, credentials and application data out of Git.
 
 ## Toolchains
 

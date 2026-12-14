@@ -3,6 +3,10 @@
 # Review the upstream non-notarized cask before trusting it (see docs/installation.md).
 tap "nikitabobko/tap"
 cask "nikitabobko/tap/aerospace"
+cask "blender"
 cask "ghostty"
+cask "raindropio"
+cask "spotify"
 cask "visual-studio-code"
-# Keep Docker Desktop and JetBrains Toolbox vendor-managed, and App Store apps in the App Store.
+cask "zoom"
+# Leave Docker Desktop, drivers, App Store apps and music production software out of this manifest.

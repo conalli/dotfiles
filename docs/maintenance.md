@@ -50,7 +50,21 @@ brew bundle check --file="$HOME/dotfiles/brew/Brewfile" --no-upgrade
 
 Use `brew bundle --file="$HOME/dotfiles/brew/Brewfile" --no-upgrade` only when ready to install missing dependencies. It is not a dry run. Update formulae deliberately and verify the affected application afterwards.
 
-For GUI apps, compare `brew list --cask --versions` with [`brew/Brewfile.apps`](../brew/Brewfile.apps). An installed app is not necessarily a registered cask. Inspect `brew info --cask <name>` before changing ownership or upgrading; some casks self-update. Back up settings and local data separately. Do not use `brew bundle cleanup` against either partial manifest in isolation: the other manifest's entries may be treated as unlisted. Keep vendor-managed and App Store apps out of both files.
+### GUI applications
+
+Compare registered casks with the [GUI manifest](../brew/Brewfile.apps). The bundle check tests for missing dependencies, not newer releases. The last command also lists potential updates for self-updating apps and casks without a pinned version.
+
+```sh
+brew list --cask --versions
+brew bundle check --file="$HOME/dotfiles/brew/Brewfile.apps" --no-upgrade
+brew outdated --cask --greedy
+```
+
+Check the app’s own version against `brew info --cask <name>` before upgrading. For a planned update, back up local data, quit the app and run `brew upgrade --cask <name>` for that cask only. Verify the version and settings after launch. Keep vendor and App Store updates separate.
+
+Do not run `brew bundle cleanup` against either manifest in isolation: the other file’s entries may be treated as unlisted. Avoid `--zap` when preserving user data or Stow links.
+
+### Runtime selections
 
 Check global selections from `$HOME`, then repeat inside the project to identify overrides. Compare the first executable in `type -a` with the paths mise selects:
 
