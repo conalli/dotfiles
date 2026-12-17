@@ -67,11 +67,14 @@ On an existing Mac, check both `/Applications` and `~/Applications` before insta
 
 For VS Code, review [editor setup and extension provisioning](vscode.md). The cask installs the application, not the extensions. Do not Stow `scripts/`.
 
+Ghostty and VS Code use **FiraCode Nerd Font Mono**. Neither Brewfile installs it. Check Font Book first. If the family is missing, run `brew install --cask font-fira-code-nerd-font`, then restart both apps.
+
 ### Other prerequisites
 
 The following dependencies are **not** in the CLI Brewfile:
 
-- **Zsh:** `.zshenv` sources `~/.cargo/env` unconditionally. Install [Rust via rustup](https://rustup.rs/) first or defer the `zsh` package. `.zshrc` also calls `docker completion zsh`; provide a compatible Docker CLI before enabling it.
+- **Rust before Zsh:** The managed `.zshenv` sources `~/.cargo/env` unconditionally. For a new [rustup](https://rustup.rs/) installation, pass `--no-modify-path` to `rustup-init` so it does not create a conflicting `~/.zshenv`. If using the official shell installer, append `-s -- --no-modify-path` to its `sh` command. Then run `. "$HOME/.cargo/env"` in the current shell. If `~/.zshenv` already exists as a regular file, compare it with `zsh/.zshenv` and preserve any custom settings before moving it aside. Stow will not replace it even if the contents match.
+- **Docker before Zsh:** `.zshrc` calls `docker completion zsh`. Defer the `zsh` package until both Cargo and the Docker CLI are available.
 - **tmux:** install TPM as described below before launching a configured server.
 
 ```sh
@@ -140,7 +143,7 @@ rust-analyzer --version
 
 Expect `stable-aarch64-apple-darwin` on a new Apple Silicon setup. Rustaceanvim uses the rustup proxy in `${CARGO_HOME:-$HOME/.cargo}/bin`, not Mason. If a project pins another toolchain, check `rustup show active-toolchain` in that project and install the components for that toolchain too. For the optional exercises CLI, run `cargo install --locked rustlings`.
 
-For Go editing and debugging, install `gopls` and `dlv`; the remaining Go utilities are optional. To provision the tools, run these commands from `$HOME`. The shell includes `~/go/bin`. Set `GOBIN` for each install so the tools stay there when mise upgrades Go, rather than inside a version-specific directory.
+Install `gopls` for Go editing and `dlv` for debugging. The VS Code Go profile also requires `golangci-lint` v2 for linting on save. The last two tools, `govulncheck` and `bootdev`, are optional. Run the commands you need from `$HOME`. Setting `GOBIN` keeps the tools in `~/go/bin` on the shell's PATH across mise upgrades.
 
 ```sh
 mise exec -- env GOBIN="$HOME/go/bin" go install golang.org/x/tools/gopls@latest

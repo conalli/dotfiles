@@ -28,9 +28,10 @@ The [installer](../scripts/vscode/install.sh) checks by default. After reviewing
 ## Editor and tools
 
 - Catppuccin Mocha, relative line numbers and VSCodeVim with Space as leader. `Ctrl+Shift+N` creates a terminal in terminal focus, a folder in Explorer, or a window elsewhere.
-- Use the [configured Go tools](installation.md). The extension does not auto-update them. VS Code uses its extension's bundled Rust Analyzer; LazyVim uses rustup. Keep the Rust toolchain on PATH.
+- Install the [Go tools](installation.md), including `golangci-lint` v2 for linting on save. Verify `golangci-lint version` in the integrated terminal. The extension does not auto-update these tools. VS Code uses its extension's bundled Rust Analyzer; LazyVim uses rustup. Keep the Rust toolchain on PATH.
 - Select the mise global Python via **Python: Select Interpreter** outside a project. Check `mise which python` from home. Prefer a project's own `.venv` in the project. Pylance uses strict checking and Ruff formats Python. If Python Environments reports missing Homebrew executables while mise is selected, check the actual interpreter and Pylance logs first. The discovery tool can misclassify mise shims. Do not create Homebrew aliases to silence these warnings.
-- ShellCheck and Tombi use `/opt/homebrew/bin`. SQLite uses `/usr/bin/sqlite3`. Check `xcrun --find clang-format` against the configured Command Line Tools path if the Xcode selection changes.
+- ShellCheck and Tombi use `/opt/homebrew/bin`. SQLite uses `/usr/bin/sqlite3`.
+- `clang-format.executable` points to `/Library/Developer/CommandLineTools/usr/bin/clang-format`. If you switch to full Xcode, run `xcrun --find clang-format`. If the configured binary is missing or you want Xcode's version, use the returned executable path in a local profile or trusted workspace override rather than changing the Stow-linked settings for every Mac.
 - GitLens automatic GitKraken MCP provisioning is off. GitLens may still download a native GitKraken CLI for other features. Copilot Chat enablement is profile-local, not reproduced by Stow; the tracked Copilot setting turns off automatic completions only. Do not copy profile databases or credentials into Git.
 
 ## Web projects
